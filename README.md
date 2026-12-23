@@ -1,14 +1,13 @@
 # The Polite Scraper
 
-A Python web scraper for collecting, cleaning, and validating book data from Books to Scrape.
+Program Python ini mengambil, membersihkan, dan memeriksa data buku dari [Books to Scrape](https://books.toscrape.com/), situs latihan pengambilan data web.
 
-## Target Classification
+## Cakupan
 
-- **Target:** https://books.toscrape.com/
-- **Purpose:** Books to Scrape is a practice sandbox designed for learning web scraping.
-- **Scope:** The first three catalogue pages and their 60 book detail pages.
-- **Data collected:** Book title, product URL, price, availability, rating, description, source page, and fetch timestamp.
-- **robots.txt result:** Requested https://books.toscrape.com/robots.txt on 2026-10-18. The server returned HTTP 404 Not Found. Recorded as "no robots file found".
-- **Responsible use:** A missing robots.txt file is not permission to scrape without limits. The scraper will identify itself, use timeouts, check HTTP status codes, wait between real requests, and cache downloaded pages.
+Program membaca tiga halaman pertama katalog dan 60 halaman rincian buku. Data yang dicatat meliputi judul, alamat produk, harga, ketersediaan, penilaian, deskripsi, halaman sumber, dan waktu pengambilan.
 
-I will not reuse this code on another site without checking its rules and terms first.
+## Batas penggunaan
+
+Pada 18 Oktober 2026, permintaan ke [robots.txt](https://books.toscrape.com/robots.txt) menghasilkan `HTTP 404 Not Found`. Ketiadaan berkas ini tidak memberi izin untuk mengirim permintaan tanpa batas.
+
+Program memperkenalkan identitasnya, membatasi waktu tunggu, memeriksa status HTTP, memberi jeda antarpermintaan, dan menyimpan salinan halaman untuk mengurangi permintaan berulang. Sebelum memakai program di situs lain, saya akan memeriksa aturan dan ketentuan situs tersebut.
