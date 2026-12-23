@@ -1,97 +1,44 @@
 # The Polite Scraper
 
-A Python web scraper that collects, cleans, validates, and stores book data from Books to Scrape.
+Tugas BE-05 jalur Backend AI Engineering ini menggunakan Python untuk mengambil data dari [Books to Scrape](https://books.toscrape.com/), situs latihan pengambilan data web. Targetnya adalah 60 buku unik dari tiga halaman pertama katalog beserta halaman rincian masing-masing.
 
-## 1. Project Overview
+## Pemasangan dan penggunaan
 
-- **Assignment:** BE-05 - The Polite Scraper
-- **Track:** Backend AI Engineering
-- **Language:** Python 3.13
-- **Target:** https://books.toscrape.com/
-- **Scope:** The first three catalogue pages and their book detail pages.
-- **Expected output:** 60 unique validated book records.
-
-Books to Scrape is a practice website designed for learning web scraping.
-
-## 2. Target Classification and Robots Check
-
-- **Target classification:** Educational web scraping practice site.
-- **robots.txt URL:** https://books.toscrape.com/robots.txt
-- **Observed result:** HTTP 404 Not Found when checked on 2026-10-18.
-- **Interpretation:** No robots.txt file was found at the checked URL. This does not mean unrestricted scraping is permitted.
-
-## 3. Features
-
-- Discovers book URLs from the first three catalogue pages.
-- Collects eight raw fields for each book.
-- Converts price text into a numeric GBP value.
-- Validates records using Pydantic.
-- Stores valid records in `output/books.json`.
-- Stores invalid records and their reasons in `output/errors.json`.
-- Generates `output/run-report.json`.
-- Uses a local HTML cache to avoid unnecessary repeated requests.
-- Handles failed pages without stopping the entire run.
-
-## 4. Installation
-
-Python 3.10 or later is required.
-
-Install dependencies from the repository root:
+Proyek dibuat dengan Python 3.13 dan memerlukan minimal Python 3.10. Jalankan perintah berikut dari folder utama repositori.
 
 ```powershell
 python -m pip install requests beautifulsoup4 pydantic
 ```
 
-## 5. Run the Scraper
-
-From the repository root, run:
-
 ```powershell
 python scraper/src/main.py
 ```
 
-The program reads cached HTML when available. Missing pages are requested with a timeout and a delay between network requests.
+Requests mengambil HTML dan Beautiful Soup membacanya langsung karena data buku sudah tersedia pada halaman yang dikirim server. Program menggunakan salinan lokal jika tersedia. Kegagalan satu halaman dicatat agar halaman lainnya tetap bisa diproses.
 
-## 6. Record Schema
+## Data setiap buku
 
-Each valid record contains the following fields:
+Program mengambil delapan kolom asli dan menambahkan harga dalam bentuk angka. Pydantic memeriksa hasilnya.
 
-| Field | Type | Description |
-|---|---|---|
-| `title` | string | Book title |
-| `product_url` | string | Canonical HTTPS product URL |
-| `price_text` | string | Original price text, such as `£51.77` |
-| `price_gbp` | number | Normalized price, such as `51.77` |
-| `availability_text` | string | Availability information |
-| `rating_text` | string | Rating label |
-| `description` | string or null | Book description |
-| `source_page` | string | Catalogue page where the book was discovered |
-| `fetched_at` | datetime string | Timestamp associated with record extraction |
+| Kolom | Isi |
+|---|---|
+| `title` | Judul buku |
+| `product_url` | Alamat HTTPS utama produk |
+| `price_text` | Harga asli, misalnya `£51.77` |
+| `price_gbp` | Harga numerik dalam pound sterling, misalnya `51.77` |
+| `availability_text` | Keterangan stok |
+| `rating_text` | Penilaian buku |
+| `description` | Deskripsi atau `null` |
+| `source_page` | Halaman katalog tempat tautan ditemukan |
+| `fetched_at` | Waktu pengambilan data |
 
-## 7. Responsible Scraping Practices
+## Hasil pemeriksaan
 
-- Identify the scraper with a descriptive User-Agent.
-- Use a request timeout.
-- Wait at least 500 milliseconds before each real network request.
-- Cache downloaded HTML and reuse it during development.
-- Check HTTP status codes.
-- Do not retry HTTP 403 or 404 responses.
-- Limit collection to the required three catalogue pages.
-- Use an official API when one is available.
-- Never bypass logins, paywalls, or access restrictions.
-- Collect only the data required for the assignment.
+- `output/books.json` memuat data yang lolos pemeriksaan.
+- `output/errors.json` mencatat data yang gagal beserta alasannya.
+- `output/run-report.json` memuat ringkasan proses dan rincian kegagalan.
 
-## 8. Validation and Output
-
-The scraper validates each normalized record using Pydantic.
-
-- `output/books.json` contains valid records.
-- `output/errors.json` contains records that fail processing or validation.
-- `output/run-report.json` contains execution metrics and failure details.
-
-## 9. Verified Run Report
-
-The following values came from one observed run using the existing local cache:
+Hasil berikut berasal dari percobaan dengan salinan HTML lokal. Durasi unduhan langsung dapat berbeda.
 
 ```json
 {
@@ -108,19 +55,11 @@ The following values came from one observed run using the existing local cache:
 }
 ```
 
-The duration above reflects a cache-backed run. It does not represent the time required to download all pages from the network.
+## Batas penggunaan
 
-## 10. Why No Browser Is Needed
+Pada 18 Oktober 2026, [robots.txt](https://books.toscrape.com/robots.txt) menghasilkan HTTP 404. Ketiadaan berkas tersebut tidak memberi izin pengambilan data tanpa batas.
 
-The required book data is available in the HTML returned by the server. Requests and Beautiful Soup can process that HTML directly, so a browser would add unnecessary complexity and resource cost for this assignment.
-
-## 11. Limitations
-
-- The scraper is scoped to the first three catalogue pages.
-- HTML selectors depend on the current structure of the target website.
-- Cached content may become outdated.
-- The reported execution time depends on whether pages are cached.
-
-## 12. AI Ethics Note
-
-This project is intended for educational practice. Scraping should remain limited, transparent, and respectful of website rules and server resources.
+- Kenalkan program melalui `User-Agent`, batasi waktu tunggu, dan beri jeda minimal 500 milidetik sebelum setiap permintaan jaringan.
+- Periksa status HTTP. Jangan ulangi permintaan yang menghasilkan 403 atau 404.
+- Gunakan kembali HTML lokal selama pengembangan. Isinya bisa kedaluwarsa dan perubahan struktur situs bisa memengaruhi cara program mencari elemen.
+- Batasi data pada kebutuhan tugas dan tiga halaman katalog. Utamakan API resmi jika tersedia. Patuhi aturan situs, pembatasan akses, dan ketentuan berlangganan.
